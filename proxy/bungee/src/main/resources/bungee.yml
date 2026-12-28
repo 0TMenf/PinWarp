@@ -1,0 +1,5 @@
+name: PinWarp-Proxy
+main: top.pinkoc.pinwarp.proxy.bungee.PinWarpProxyBungee
+version: ${project.version}
+author: _Menf_
+description: Proxy-side companion for PinWarp - relays cross-server teleport messages

@@ -1,47 +1,148 @@
 pinwarp:
-  setprice: "/pw setprice <ワープ名> <価格> を使用してください"
   onlyplayersend: "このコマンドはプレイヤーのみ使用できます。"
-  unknown: "不明または誤ったコマンドです。 /pw <create|list|tp|setprice> を使用してください"
+  unknown: "不明または誤ったコマンドです。 /pw <create|list|tp|setprice|me|top|admin> を使用してください"
   teleportwarps: "/pw tp <ワープ名> を使用してください"
   loadon: "PinWarp が有効になりました！"
   loadoff: "PinWarp が無効になりました！"
   inputprice: "正しい価格を入力してください！"
   createwarps: "/pw create <ワープ名> を使用してください"
+  setprice: "/pw setprice <ワープ名> <価格> を使用してください"
+
 menu:
+  main:
+    title: "ワープ一覧"
+    info: "&8[&eワープ情報&8]"
+    infoLore:
+      - "&8▪ &7サーバーのワープシステム"
+      - "&8▪ &7ワープをクリックしてアクションメニューを開く"
+      - "&8▪ &7ワープは熱量の高い順に並びます"
+      - "&8▪ &7ワープには料金を設定できます"
+      - "&8▪ &7上部はピン留めスロット（有料レンタル）"
+    visits: "&8▪ &7訪問数 &f"
+    owner: "&8▪ &7作成者 &f"
+    price: "&8▪ &7テレポート料金 &f"
+    rating: "&8▪ &e評価 &6%rating% &e★ &8(%count% 件 · &a+%up% &8/ &c-%down%&8)"
+    heat: "&8▪ &6熱量 &f"
+    server: "&8▪ &bサーバー &f"
+    topped: "&8▪ &6ピン留め中 &7残り &f%day%"
+    hint: "   &8▪ &d左クリックでメニューを開く   "
+    previous: "&8[&a前のページ&8]"
+    next: "&8[&a次のページ&8]"
+    create: "&8[&aワープを作成&8]"
+    rename: "&8[&a名前を変更&8]"
+    icon: "&8[&aアイコン変更&8]"
+    me: "&8[&eマイワープ&8]"
+    delete: "&8[&cワープを削除&8]"
+
+  # アクションメニュー (1.4.0)
+  action:
+    title: "ワープ操作"
+    hint: "   &8▪ &7下から操作を選択してください   "
+    teleport: "&8[&a✔ テレポート&8]"
+    rate: "&8[&e★ 評価する&8]"
+    heatup: "&8[&6▲ 上升ボタン&8]"
+    heatupLore:
+      - "&8▪ &7現在の熱量 &f%heat%"
+      - "&8▪ &7高評価 &a%up% &8/ &7低評価 &c%down%"
+      - "&8▪ &7料金 &6%vault-up% &7お金 または &d%point-up% &7ポイント"
+      - "&8▪ &7を支払うと &a%amount-up% &7の熱量が追加されます"
+      - "&8▪ &7熱量が高いほど上位に表示されます"
+    heatdown: "&8[&4▼ 下降ボタン&8]"
+    heatdownLore:
+      - "&8▪ &7現在の熱量 &f%heat%"
+      - "&8▪ &7高評価 &a%up% &8/ &7低評価 &c%down%"
+      - "&8▪ &7料金 &6%vault-down% &7お金 または &d%point-down% &7ポイント"
+      - "&8▪ &7を支払うと &c%amount-down% &7の熱量が減少します"
+      - "&7このワープが嫌い？落ちる運命さ！"
+    offset: "&8[&b⚙ オフセット設定&8]"
+    offsetLore:
+      - "&8▪ &7現在のオフセット半径 &f%radius%"
+      - "&8▪ &7設定すると範囲内のランダムな場所に落ちます"
+      - "&8▪ &70 = ワープ原点に正確にテレポート"
+      - "&8▪ &7クリック後、チャットで新しい半径を入力"
+    price: "&8[&6➤ 料金を設定&8]"
+
+  # 評価メニュー (1.4.0)
+  rate:
+    title: "ワープ評価"
+    star-on: "★"
+    star-off: "☆"
+    none: "未評価"
+    stars: "&8[&e%display%&8] ▪ &f%stars% つ星をつける"
+    lore:
+      - ""
+      - "&8▪ &7平均評価 &6%avg% &e★"
+      - "&8▪ &7評価件数 &f%count% &7件"
+      - "&8▪ &7自分の評価 &f%mine%"
+      - ""
+      - "&7クリックで &e%stars% &7つ星を評価"
+    reset: "&8[&c↺ 自分の評価を取り消す&8]"
+    back: "&8[&a戻る&8]"
+
+  # テレポート確認 (1.4.0)
+  confirm:
+    title: "テレポート確認"
+    confirm: "&8[&a✔ 確認&8]"
+    confirmLore:
+      - ""
+      - "&8▪ &7ワープ &f%warp%"
+      - "&8▪ &7料金 &6%price%"
+      - "&8▪ &7所持金 &6%money%"
+      - ""
+      - "&7クリックで支払ってテレポート"
+    cancel: "&8[&c✘ キャンセル&8]"
+
+  me:
+    title: "マイワープ"
+    back: "&8[&a戻る&8]"
+
   delete:
     title: "削除するワープを選択"
-    click: "左クリックで削除"
-    current: "現在のワープ名："
+    click: "&c左クリックで削除"
 
   icon:
-    title: "アイコンを変更するワープを選択 -"
-    click: "左クリックでアイコン変更"
-    current: "現在のアイコン："
+    title: "アイコンを変更するワープを選択"
+    click: "&e左クリックでアイコン変更"
 
   rename:
     title: "名前を変更するワープを選択"
-    click: "左クリックで名前変更"
-    current: "現在のワープ名："
+    click: "&e左クリックで名前変更"
 
-  main:
-    title: "ワープメニュー -"
-    info: "PinWarp ワープ"
-    teleport: "ワープをクリックしてテレポート"
-    page: "現在のページ："
-    owner: "作成者："
-    click: "クリックでテレポート"
-    previous: "前のページ"
-    next: "次のページ"
-    create: "ワープを作成"
-    icon: "ワープアイコン変更"
-    rename: "ワープ名変更"
-    delete: "ワープ削除"
-    close: "メニューを閉じる"
+  pay:
+    create:
+      title: "ワープを作成"
+    top:
+      title: "ピン留め支払い"
+    heat-up:
+      title: "上升 · お支払い"
+    heat-down:
+      title: "下降 · お支払い"
+    vault: "&8[&6ℑ&8] ▪ &8[&eお金で支払う&8]"
+    point: "&8[&5ℑ&8] ▪ &8[&dポイントで支払う&8]"
+    back: "&8[&a戻る&8]"
+    unit:
+      vault: "お金"
+      point: "ポイント"
+    lore:
+      - ''
+      - '&8▪ &7支払額 &a%price% &7%unit%'
+      - '&8▪ &7所持 &a%money% &7%unit%'
+      - ''
+      - '%button%'
+    yes: "&8[&a✔&8] &7クリックして支払う"
+    no: "&8[&c✘&8] &7残高が不足しています"
+
+  top:
+    select:
+      title: "ピン留めするワープを選択"
+      select: "   &8▪ &dクリックでピン留め   "
+      topped: "   &8▪ &eすでにピン留め済み   "
 
 listener:
   rename:
     input: "新しいワープ名を入力してください"
     success: "名前の変更に成功しました"
+    exists: "そのワープ名は既に存在します！"
 
   delete:
     confirm: "削除を確認するには YES と入力してください"
@@ -55,10 +156,25 @@ listener:
 
   create:
     help: "/pinwarp create <名前> を使用"
+
+  offset:
+    input: "チャットで新しいオフセット半径を入力してください（数字、0 = 正確、cancel で取消）"
+    cancel: "オフセット設定をキャンセルしました"
+    invalid: "無効な半径の数字です！"
+    success: "&aワープ &e%warp% &aのオフセット半径を &e%radius% &aに設定しました"
+
+  price:
+    input: "チャットで新しい料金を入力してください（数字、0 = 無料、cancel で取消）"
+    cancel: "料金設定をキャンセルしました"
+    invalid: "無効な料金の数字です！"
+    success: "&aワープ &e%warp% &aの料金を &e%price% &aに設定しました"
+
 manager:
   load: "%count% 個のワープを読み込みました"
   save: "%count% 個のワープを保存しました"
   save-failed: "ワープの保存に失敗しました：%error%"
+  migrate:
+    done: "&b&e%source% &bから &e%count% &b件のワープと評価を &e%type% &bへ自動移行しました。移行元データは移行済みとしてマークされました"
 
   create:
     exists: "ワープ名は既に存在します！"
@@ -66,14 +182,114 @@ manager:
 
   list:
     empty: "利用可能なワープがありません！"
-    title: "===== ワープ一覧 ====="
-    item: "&e%warp% &7作成者：%owner%"
+    title: "===== ワープ一覧（%page% / %total% ページ） ====="
+    item: "&e%warp%%top% &7作成者：%owner% &7訪問数：%visits% &7熱量：%heat% &7評価：%rating%"
+    topped: " &6[ピン留め]"
+    footer: "&7ページ &a%page% &7/ &a%total% &8|&7 次のページ &e/pw list %next%"
 
   teleport:
     notfound: "ワープが見つかりません！"
     success: "%warp% にテレポートしました"
+    cross: "&bサーバー &e%server% &bへ接続し、&e%warp% &bへテレポートしています..."
+    whitelist-free: "&aあなたは無料ホワイトリストのメンバーです。このテレポートは無料です！"
+    cost: "&7&e%price% &7を支払って &a%warp% &7へテレポートしました &8(&7所有者：%owner%&8)"
+    notenough: "お金が足りません！%warp% へのテレポートには %price% 必要です。"
+    novault: "&c経済プラグインが見つからないため、このテレポートは無料です"
+    income: "&aプレイヤー &f%player% &aがあなたのワープ &e%warp% &aへテレポートし、&6%money% &aを獲得しました"
 
   price:
     notfound: "ワープが見つかりません！"
     notowner: "あなたはこのワープの所有者ではありません！"
     success: "価格が正常に更新されました！"
+
+pay:
+  notenough: "残高が不足しているため、操作をキャンセルしました！"
+
+top:
+  disabled: "ピン留め機能は無効です！"
+  full: "ピン留めスロットが満杯です！"
+  nowarp: "まだワープを持っていないためピン留めできません！"
+  already: "このワープはすでにピン留めされています！"
+  success: "&aワープ &e%warp% &aを &e%position% &a番スロットに &e%day% &a日間ピン留めしました！"
+
+rating:
+  disabled: "評価機能は無効です！"
+  success: "&aワープ &e%warp% &aに &6%stars% &aつ星の評価をつけました！"
+  reset: "&aワープ &e%warp% &aへの評価を取り消しました"
+
+heat:
+  disabled: "上升/下降機能が無効か、経済プラグインが見つかりません！"
+  up-success: "&aワープ &e%warp% &aの熱量が &6%amount% &a増加しました！現在の熱量 &e%heat%"
+  down-success: "&cワープ &e%warp% &cの熱量が &6%amount% &c減少しました！現在の熱量 &e%heat%"
+
+admin:
+  noperm: "このコマンドを使用する権限がありません！"
+  unknown: "不明な管理サブコマンド：%sub%"
+  notfound: "ワープ %warp% が見つかりません！"
+  help:
+    - "&8===== &ePinWarp 管理コマンド &8====="
+    - "&e/pw admin delete <ワープ> &7- プレイヤーのワープを強制削除"
+    - "&e/pw admin seticon <ワープ> <素材|hand> &7- アイコンを変更"
+    - "&e/pw admin setprice <ワープ> <価格> &7- テレポート料金を変更"
+    - "&e/pw admin offset <ワープ> <半径> &7- オフセット半径を設定（ランダムテレポート）"
+    - "&e/pw admin info <ワープ> &7- 詳細情報を表示"
+    - "&e/pw admin untop <ワープ> &7- ピン留めを解除"
+    - "&e/pw admin backup &7- backUp フォルダへ完全バックアップ"
+    - "&e/pw admin reload &7- 設定とデータを再読み込み"
+  backup:
+    success: "&aバックアップ完了：&e%file%"
+    failed: "&cバックアップに失敗しました。コンソールを確認してください"
+  offset:
+    usage: "使用方法：/pw admin offset <ワープ> <半径>"
+  delete:
+    usage: "使用方法：/pw admin delete <ワープ>"
+    success: "&aワープ &e%warp% &aを強制削除しました &8(&7元の所有者：%owner%&8)"
+  icon:
+    usage: "使用方法：/pw admin seticon <ワープ> <素材名|hand>"
+    invalid: "無効な素材名：%material%"
+    console: "コンソールでは hand ではなく素材名を指定してください"
+    emptyhand: "まずアイテムを手に持ってください"
+    success: "&aワープ &e%warp% &aのアイコンを &e%material% &aに変更しました"
+  price:
+    usage: "使用方法：/pw admin setprice <ワープ> <価格>"
+    negative: "価格は負にできません！"
+    success: "&aワープ &e%warp% &aのテレポート料金を &e%price% &aに変更しました"
+  info:
+    usage: "使用方法：/pw admin info <ワープ>"
+    nottopped: "未ピン留め"
+    lines:
+      - "&8===== &eワープ情報 &8====="
+      - "&8▪ &7名前 &f%warp%"
+      - "&8▪ &7所有者 &f%owner%"
+      - "&8▪ &7UUID &8%uuid%"
+      - "&8▪ &7座標 &f%world% &8(&7%x%, %y%, %z%&8)"
+      - "&8▪ &7料金 &f%price%"
+      - "&8▪ &7アイコン &f%icon%"
+      - "&8▪ &7訪問数 &f%visits%"
+      - "&8▪ &7熱量 &f%heat%"
+      - "&8▪ &7高評価/低評価 &a%up% &8/ &c%down%"
+      - "&8▪ &7ピン留め &f%top%"
+  untop:
+    usage: "使用方法：/pw admin untop <ワープ>"
+    nottopped: "ワープ %warp% はピン留めされていません！"
+    success: "&aワープ &e%warp% &aのピン留めを解除しました"
+  reload:
+    success: "&a設定とワープを再読み込みしました。現在 &e%count% &a件のワープ"
+
+bedrock:
+  main:
+    content: "全 %count% 件   %page% / %total% ページ"
+  me:
+    content: "あなたのワープは %count% 件あります"
+  tp:
+    title: "テレポート"
+    content: "ワープ：%warp%\n所有者：%owner%\n訪問数：%visits%\n料金：%price%"
+    yes: "テレポートする"
+    no: "キャンセル"
+  create:
+    input: "作成するワープ名を入力してください"
+  pay:
+    content: "支払い方法を選択してください"
+  top:
+    select:
+      content: "%day% 日間ピン留めするワープを選択（%position% 番スロット）"

@@ -1,52 +1,153 @@
 pinwarp:
-  setprice: "/pw setprice <워프명> <가격> 을(를) 사용하세요"
   onlyplayersend: "플레이어만 이 명령어를 사용할 수 있습니다."
-  unknown: "알 수 없거나 잘못된 명령어입니다. /pw <create|list|tp|setprice> 를 사용하세요"
+  unknown: "알 수 없거나 잘못된 명령어입니다. /pw <create|list|tp|setprice|me|top|admin> 을(를) 사용하세요"
   teleportwarps: "/pw tp <워프명> 을(를) 사용하세요"
   loadon: "PinWarp 가 활성화되었습니다!"
   loadoff: "PinWarp 가 비활성화되었습니다!"
   inputprice: "올바른 가격을 입력하세요!"
   createwarps: "/pw create <워프명> 을(를) 사용하세요"
+  setprice: "/pw setprice <워프명> <가격> 을(를) 사용하세요"
+
 menu:
+  main:
+    title: "워프 목록"
+    info: "&8[&e워프 정보&8]"
+    infoLore:
+      - "&8▪ &7서버 워프 시스템"
+      - "&8▪ &7워프를 클릭하여 작업 메뉴 열기"
+      - "&8▪ &7워프는 열기(히트) 순으로 정렬됩니다"
+      - "&8▪ &7워프에 요금을 설정할 수 있습니다"
+      - "&8▪ &7상단은 고정 슬롯(유료 대여)"
+    visits: "&8▪ &7방문 수 &f"
+    owner: "&8▪ &7생성자 &f"
+    price: "&8▪ &7이동 요금 &f"
+    rating: "&8▪ &e평점 &6%rating% &e★ &8(%count%명 평가 · &a+%up% &8/ &c-%down%&8)"
+    heat: "&8▪ &6열기 &f"
+    server: "&8▪ &b서버 &f"
+    topped: "&8▪ &6고정 중 &7남은 시간 &f%day%"
+    hint: "   &8▪ &d왼쪽 클릭으로 메뉴 열기   "
+    previous: "&8[&a이전 페이지&8]"
+    next: "&8[&a다음 페이지&8]"
+    create: "&8[&a워프 생성&8]"
+    rename: "&8[&a이름 변경&8]"
+    icon: "&8[&a아이콘 변경&8]"
+    me: "&8[&e내 워프&8]"
+    delete: "&8[&c워프 삭제&8]"
+
+  # 워프 작업 메뉴 (1.4.0)
+  action:
+    title: "워프 작업"
+    hint: "   &8▪ &7아래에서 작업을 선택하세요   "
+    teleport: "&8[&a✔ 이동&8]"
+    rate: "&8[&e★ 평가&8]"
+    heatup: "&8[&6▲ 추천&8]"
+    heatupLore:
+      - "&8▪ &7현재 열기 &f%heat%"
+      - "&8▪ &7추천 &a%up% &8/ &7비추천 &c%down%"
+      - "&8▪ &7비용 &6%vault-up% &7돈 또는 &d%point-up% &7포인트"
+      - "&8▪ &7지불하면 열기가 &a%amount-up% &7증가합니다"
+      - "&8▪ &7열기가 높을수록 상위에 표시됩니다"
+    heatdown: "&8[&4▼ 비추천&8]"
+    heatdownLore:
+      - "&8▪ &7현재 열기 &f%heat%"
+      - "&8▪ &7추천 &a%up% &8/ &7비추천 &c%down%"
+      - "&8▪ &7비용 &6%vault-down% &7돈 또는 &d%point-down% &7포인트"
+      - "&8▪ &7지불하면 열기가 &c%amount-down% &7감소합니다"
+      - "&7이 워프가 별로라고 생각하신다면? 떨어뜨려 보세요!"
+    offset: "&8[&b⚙ 오프셋 설정&8]"
+    offsetLore:
+      - "&8▪ &7현재 오프셋 반경 &f%radius%"
+      - "&8▪ &7설정 시 범위 내 무작위 지점에 도착합니다"
+      - "&8▪ &70 = 워프 원점으로 정확히 이동"
+      - "&8▪ &7클릭 후 채팅에 새 반경을 입력하세요"
+    price: "&8[&6➤ 요금 설정&8]"
+
+  # 평가 메뉴 (1.4.0)
+  rate:
+    title: "워프 평가"
+    star-on: "★"
+    star-off: "☆"
+    none: "평가 없음"
+    stars: "&8[&e%display%&8] ▪ &f별 %stars% 개 주기"
+    lore:
+      - ""
+      - "&8▪ &7평균 평점 &6%avg% &e★"
+      - "&8▪ &7평가 수 &f%count% &7건"
+      - "&8▪ &7내 평가 &f%mine%"
+      - ""
+      - "&7클릭하여 별 &e%stars% &7개 평가"
+    reset: "&8[&c↺ 내 평가 취소&8]"
+    back: "&8[&a돌아가기&8]"
+
+  # 이동 확인 (1.4.0)
+  confirm:
+    title: "이동 확인"
+    confirm: "&8[&a✔ 확인&8]"
+    confirmLore:
+      - ""
+      - "&8▪ &7워프 &f%warp%"
+      - "&8▪ &7비용 &6%price%"
+      - "&8▪ &7보유 금액 &6%money%"
+      - ""
+      - "&7클릭하여 결제 후 이동"
+    cancel: "&8[&c✘ 취소&8]"
+
+  me:
+    title: "내 워프"
+    back: "&8[&a돌아가기&8]"
+
   delete:
     title: "삭제할 워프 선택"
-    click: "왼쪽 클릭으로 워프 삭제"
-    current: "현재 워프명: "
+    click: "&c왼쪽 클릭으로 워프 삭제"
 
   icon:
-    title: "아이콘을 변경할 워프 선택 -"
-    click: "왼쪽 클릭으로 아이콘 변경"
-    current: "현재 아이콘: "
+    title: "아이콘을 변경할 워프 선택"
+    click: "&e왼쪽 클릭으로 아이콘 변경"
 
   rename:
     title: "이름을 변경할 워프 선택"
-    click: "왼쪽 클릭으로 워프명 변경"
-    current: "현재 워프명: "
+    click: "&e왼쪽 클릭으로 워프명 변경"
 
-  main:
-    title: "워프 메뉴 -"
-    info: "PinWarp 워프"
-    teleport: "워프를 클릭하여 이동"
-    page: "현재 페이지: "
-    owner: "생성자: "
-    click: "클릭하여 이동"
-    previous: "이전 페이지"
-    next: "다음 페이지"
-    create: "워프 생성"
-    icon: "워프 아이콘 변경"
-    rename: "워프명 변경"
-    delete: "워프 삭제"
-    close: "메뉴 닫기"
+  pay:
+    create:
+      title: "워프 생성"
+    top:
+      title: "고정 결제"
+    heat-up:
+      title: "추천 · 결제"
+    heat-down:
+      title: "비추천 · 결제"
+    vault: "&8[&6ℑ&8] ▪ &8[&e돈으로 결제&8]"
+    point: "&8[&5ℑ&8] ▪ &8[&d포인트로 결제&8]"
+    back: "&8[&a돌아가기&8]"
+    unit:
+      vault: "돈"
+      point: "포인트"
+    lore:
+      - ''
+      - '&8▪ &7비용 &a%price% &7%unit%'
+      - '&8▪ &7보유 &a%money% &7%unit%'
+      - ''
+      - '%button%'
+    yes: "&8[&a✔&8] &7클릭하여 결제"
+    no: "&8[&c✘&8] &7잔액이 부족합니다"
+
+  top:
+    select:
+      title: "고정할 워프 선택"
+      select: "   &8▪ &d클릭하여 이 워프 고정   "
+      topped: "   &8▪ &e이미 고정됨   "
 
 listener:
   rename:
     input: "새 워프명을 입력하세요"
     success: "이름 변경 성공"
+    exists: "이미 존재하는 워프명입니다!"
 
   delete:
     confirm: "삭제를 확인하려면 YES 를 입력하세요"
-    cancel: "삭제 취소됨"
-    success: "워프 삭제됨"
+    cancel: "삭제가 취소되었습니다"
+    success: "워프가 삭제되었습니다"
 
   icon:
     input: "아이템을 든 상태로 T 를 보내세요"
@@ -55,25 +156,140 @@ listener:
 
   create:
     help: "/pinwarp create <이름> 사용"
+
+  offset:
+    input: "채팅에 새 오프셋 반경을 입력하세요 (숫자, 0 = 정확 이동, cancel = 취소)"
+    cancel: "오프셋 설정이 취소되었습니다"
+    invalid: "잘못된 반경 숫자입니다!"
+    success: "&a워프 &e%warp% &a의 오프셋 반경이 &e%radius% &a(으)로 설정되었습니다"
+
+  price:
+    input: "채팅에 새 요금을 입력하세요 (숫자, 0 = 무료, cancel = 취소)"
+    cancel: "요금 설정이 취소되었습니다"
+    invalid: "잘못된 요금 숫자입니다!"
+    success: "&a워프 &e%warp% &a의 이동 요금이 &e%price% &a(으)로 설정되었습니다"
+
 manager:
-  load: "%count% 개의 워프를 불러옴"
-  save: "%count% 개의 워프를 저장함"
+  load: "%count% 개의 워프를 불러왔습니다"
+  save: "%count% 개의 워프를 저장했습니다"
   save-failed: "워프 저장 실패: %error%"
+  migrate:
+    done: "&b&e%source% &b에서 &e%count% &b개의 워프와 평가를 &e%type% &b(으)로 자동 이전했습니다. 원본 데이터는 이전 완료로 표시되었습니다"
 
   create:
-    exists: "워프명이 이미 존재합니다!"
+    exists: "이미 존재하는 워프명입니다!"
     success: "워프 %warp% 가 생성되었습니다!"
 
   list:
     empty: "사용 가능한 워프가 없습니다!"
-    title: "===== 워프 목록 ====="
-    item: "&e%warp% &7생성자: %owner%"
+    title: "===== 워프 목록 (%page% / %total% 페이지) ====="
+    item: "&e%warp%%top% &7생성자: %owner% &7방문: %visits% &7열기: %heat% &7평점: %rating%"
+    topped: " &6[고정]"
+    footer: "&7페이지 &a%page% &7/ &a%total% &8|&7 다음 페이지 &e/pw list %next%"
 
   teleport:
     notfound: "워프를 찾을 수 없습니다!"
     success: "%warp% (으)로 이동했습니다"
+    cross: "&b서버 &e%server% &b에 접속하여 &e%warp% &b(으)로 이동 중입니다..."
+    whitelist-free: "&a무료 화이트리스트 멤버입니다. 이번 이동은 무료입니다!"
+    cost: "&7&e%price% &7을(를) 지불하고 &a%warp% &7(으)로 이동했습니다 &8(&7소유자: %owner%&8)"
+    notenough: "돈이 부족합니다! %warp% (으)로 이동하려면 %price% 이(가) 필요합니다."
+    novault: "&c경제 플러그인이 감지되지 않아 이번 이동은 무료입니다"
+    income: "&a플레이어 &f%player% &a님이 회원님의 워프 &e%warp% &a(으)로 이동하여 &6%money% &a을(를) 획득했습니다"
 
   price:
     notfound: "워프를 찾을 수 없습니다!"
     notowner: "이 워프의 소유자가 아닙니다!"
     success: "가격이 성공적으로 업데이트되었습니다!"
+
+pay:
+  notenough: "잔액이 부족하여 작업이 취소되었습니다!"
+
+top:
+  disabled: "고정 기능이 비활성화되어 있습니다!"
+  full: "모든 고정 슬롯이 사용 중입니다!"
+  nowarp: "보유한 워프가 없어 고정할 수 없습니다!"
+  already: "이 워프는 이미 고정되어 있습니다!"
+  success: "&a워프 &e%warp% &a이(가) &e%position% &a번 슬롯에 &e%day% &a일간 고정되었습니다!"
+
+rating:
+  disabled: "평가 기능이 비활성화되어 있습니다!"
+  success: "&a워프 &e%warp% &a에 별 &6%stars% &a개의 평가를 남겼습니다!"
+  reset: "&a워프 &e%warp% &a에 대한 평가를 취소했습니다"
+
+heat:
+  disabled: "추천/비추천 기능이 비활성화되어 있거나 경제 플러그인이 없습니다!"
+  up-success: "&a워프 &e%warp% &a의 열기가 &6%amount% &a증가했습니다! 현재 열기 &e%heat%"
+  down-success: "&c워프 &e%warp% &c의 열기가 &6%amount% &c감소했습니다! 현재 열기 &e%heat%"
+
+admin:
+  noperm: "이 명령어를 사용할 권한이 없습니다!"
+  unknown: "알 수 없는 관리 하위 명령어: %sub%"
+  notfound: "워프 %warp% 을(를) 찾을 수 없습니다!"
+  help:
+    - "&8===== &ePinWarp 관리 명령어 &8====="
+    - "&e/pw admin delete <워프> &7- 플레이어의 워프 강제 삭제"
+    - "&e/pw admin seticon <워프> <재질|hand> &7- 아이콘 변경"
+    - "&e/pw admin setprice <워프> <가격> &7- 이동 요금 변경"
+    - "&e/pw admin offset <워프> <반경> &7- 오프셋 반경 설정(무작위 이동)"
+    - "&e/pw admin info <워프> &7- 상세 정보 보기"
+    - "&e/pw admin untop <워프> &7- 고정 해제"
+    - "&e/pw admin backup &7- backUp 폴더에 전체 백업"
+    - "&e/pw admin reload &7- 설정과 데이터 다시 불러오기"
+  backup:
+    success: "&a백업 완료: &e%file%"
+    failed: "&c백업 실패, 콘솔 로그를 확인하세요"
+  offset:
+    usage: "사용법: /pw admin offset <워프> <반경>"
+  delete:
+    usage: "사용법: /pw admin delete <워프>"
+    success: "&a워프 &e%warp% &a을(를) 강제 삭제했습니다 &8(&7원 소유자: %owner%&8)"
+  icon:
+    usage: "사용법: /pw admin seticon <워프> <재질명|hand>"
+    invalid: "잘못된 재질명: %material%"
+    console: "콘솔에서는 hand 대신 재질명을 지정해야 합니다"
+    emptyhand: "먼저 아이템을 들어주세요"
+    success: "&a워프 &e%warp% &a의 아이콘이 &e%material% &a(으)로 변경되었습니다"
+  price:
+    usage: "사용법: /pw admin setprice <워프> <가격>"
+    negative: "가격은 음수일 수 없습니다!"
+    success: "&a워프 &e%warp% &a의 이동 요금이 &e%price% &a(으)로 변경되었습니다"
+  info:
+    usage: "사용법: /pw admin info <워프>"
+    nottopped: "고정 안 됨"
+    lines:
+      - "&8===== &e워프 정보 &8====="
+      - "&8▪ &7이름 &f%warp%"
+      - "&8▪ &7소유자 &f%owner%"
+      - "&8▪ &7UUID &8%uuid%"
+      - "&8▪ &7위치 &f%world% &8(&7%x%, %y%, %z%&8)"
+      - "&8▪ &7요금 &f%price%"
+      - "&8▪ &7아이콘 &f%icon%"
+      - "&8▪ &7방문 수 &f%visits%"
+      - "&8▪ &7열기 &f%heat%"
+      - "&8▪ &7추천/비추천 &a%up% &8/ &c%down%"
+      - "&8▪ &7고정 &f%top%"
+  untop:
+    usage: "사용법: /pw admin untop <워프>"
+    nottopped: "워프 %warp% 은(는) 고정되어 있지 않습니다!"
+    success: "&a워프 &e%warp% &a의 고정을 해제했습니다"
+  reload:
+    success: "&a설정과 워프를 다시 불러왔습니다. 현재 &e%count% &a개의 워프"
+
+bedrock:
+  main:
+    content: "총 %count% 개   %page% / %total% 페이지"
+  me:
+    content: "회원님의 워프는 %count% 개입니다"
+  tp:
+    title: "이동"
+    content: "워프: %warp%\n소유자: %owner%\n방문 수: %visits%\n요금: %price%"
+    yes: "이동"
+    no: "취소"
+  create:
+    input: "생성할 워프명을 입력하세요"
+  pay:
+    content: "결제 수단을 선택하세요"
+  top:
+    select:
+      content: "%day% 일간 고정할 워프를 선택하세요 (%position% 번 슬롯)"

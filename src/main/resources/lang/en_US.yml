@@ -1,7 +1,7 @@
 pinwarp:
   setprice: "Please use /pw setprice <warp> <price>"
   onlyplayersend: "Only players can use this command."
-  unknown: "Unknown or incorrect command. Use /pw <create|list|tp|setprice|me>"
+  unknown: "Unknown or incorrect command. Use /pw <create|list|tp|setprice|me|top|admin>"
   teleportwarps: "Please use /pw tp <warp>"
   loadon: "PinWarp has been enabled!"
   loadoff: "PinWarp has been disabled!"
@@ -14,12 +14,17 @@ menu:
     info: "&8[&eWarp Info&8]"
     infoLore:
       - "&8▪ &7Server warp system"
-      - "&8▪ &7Click a warp to teleport"
-      - "&8▪ &7Warps are sorted by visits"
+      - "&8▪ &7Click a warp to open the action menu"
+      - "&8▪ &7Warps are sorted by heat"
+      - "&8▪ &7Top slots can be rented"
     visits: "&8▪ &7Visits &f"
     owner: "&8▪ &7Owner &f"
     price: "&8▪ &7Price &f"
-    hint: "   &8▪ &dLeft-click to teleport   "
+    rating: "&8▪ &eRating &6%rating% &e★ &8(%count% ratings · &a+%up% &8/ &c-%down%&8)"
+    heat: "&8▪ &6Heat &f"
+    server: "&8▪ &bServer &f"
+    topped: "&8▪ &6Pinned &7%day% left"
+    hint: "   &8▪ &dLeft-click to open menu   "
     previous: "&8[&aPrevious&8]"
     next: "&8[&aNext&8]"
     create: "&8[&aCreate Warp&8]"
@@ -27,6 +32,64 @@ menu:
     icon: "&8[&aChange Icon&8]"
     me: "&8[&eMy Warps&8]"
     delete: "&8[&cDelete Warp&8]"
+
+  # Warp action menu (1.4.0)
+  action:
+    title: "Warp Actions"
+    hint: "   &8▪ &7Choose an action below   "
+    teleport: "&8[&a✔ Teleport&8]"
+    rate: "&8[&e★ Rate&8]"
+    heatup: "&8[&6▲ Upvote&8]"
+    heatupLore:
+      - "&8▪ &7Current heat &f%heat%"
+      - "&8▪ &7Upvotes &a%up% &8/ &7Downvotes &c%down%"
+      - "&8▪ &7Pay &6%vault-up% &7money or &d%point-up% &7points"
+      - "&8▪ &7to add &a%amount-up% &7heat to this warp"
+      - "&8▪ &7More heat means a higher rank"
+    heatdown: "&8[&4▼ Downvote&8]"
+    heatdownLore:
+      - "&8▪ &7Current heat &f%heat%"
+      - "&8▪ &7Upvotes &a%up% &8/ &7Downvotes &c%down%"
+      - "&8▪ &7Pay &6%vault-down% &7money or &d%point-down% &7points"
+      - "&8▪ &7to remove &c%amount-down% &7heat from this warp"
+      - "&7Think this warp is bad? Push it down!"
+    offset: "&8[&b⚙ Offset&8]"
+    offsetLore:
+      - "&8▪ &7Current offset radius &f%radius%"
+      - "&8▪ &7Players will land at a random spot within the radius"
+      - "&8▪ &70 = exact teleport to the warp origin"
+      - "&8▪ &7Click, then type the new radius in chat"
+    price: "&8[&6➤ Set Price&8]"
+
+  # Rating menu (1.4.0)
+  rate:
+    title: "Rate Warp"
+    star-on: "★"
+    star-off: "☆"
+    none: "not rated"
+    stars: "&8[&e%display%&8] ▪ &fGive %stars% star(s)"
+    lore:
+      - ""
+      - "&8▪ &7Average rating &6%avg% &e★"
+      - "&8▪ &7%count% &7ratings so far"
+      - "&8▪ &7My rating &f%mine%"
+      - ""
+      - "&7Click to rate &e%stars% &7star(s)"
+    reset: "&8[&c↺ Remove my rating&8]"
+    back: "&8[&aBack&8]"
+
+  # Teleport confirm menu (1.4.0)
+  confirm:
+    title: "Teleport Confirm"
+    confirm: "&8[&a✔ Confirm&8]"
+    confirmLore:
+      - ""
+      - "&8▪ &7Warp &f%warp%"
+      - "&8▪ &7Cost &6%price%"
+      - "&8▪ &7Your balance &6%money%"
+      - ""
+      - "&7Click to pay and teleport"
+    cancel: "&8[&c✘ Cancel&8]"
 
   me:
     title: "My Warps"
@@ -43,6 +106,36 @@ menu:
   rename:
     title: "Select a warp to rename"
     click: "&eLeft-click to rename warp"
+
+  pay:
+    create:
+      title: "Create Warp"
+    top:
+      title: "Pin Payment"
+    heat-up:
+      title: "Upvote · Payment"
+    heat-down:
+      title: "Downvote · Payment"
+    vault: "&8[&6ℑ&8] ▪ &8[&ePay with Money&8]"
+    point: "&8[&5ℑ&8] ▪ &8[&dPay with Points&8]"
+    back: "&8[&aBack&8]"
+    unit:
+      vault: "money"
+      point: "points"
+    lore:
+      - ''
+      - '&8▪ &7Cost &a%price% &7%unit%'
+      - '&8▪ &7Balance &a%money% &7%unit%'
+      - ''
+      - '%button%'
+    yes: "&8[&a✔&8] &7Click to pay"
+    no: "&8[&c✘&8] &7Not enough balance"
+
+  top:
+    select:
+      title: "Select a warp to pin"
+      select: "   &8▪ &dClick to pin this warp   "
+      topped: "   &8▪ &eAlready pinned   "
 
 listener:
   rename:
@@ -63,10 +156,24 @@ listener:
   create:
     help: "Use /pinwarp create <name>"
 
+  offset:
+    input: "Type the new offset radius in chat (number, 0 = exact teleport, or cancel)"
+    cancel: "Offset setting cancelled"
+    invalid: "Invalid radius number!"
+    success: "&aOffset radius of warp &e%warp% &aset to &e%radius%"
+
+  price:
+    input: "Type the new teleport price in chat (number, 0 = free, or cancel)"
+    cancel: "Price setting cancelled"
+    invalid: "Invalid price number!"
+    success: "&aTeleport price of warp &e%warp% &aset to &e%price%"
+
 manager:
   load: "Loaded %count% warps"
   save: "Saved %count% warps"
   save-failed: "Failed to save warps: %error%"
+  migrate:
+    done: "&bAutomatically migrated &e%count% &bwarps and ratings from &e%source% &bto &e%type% &bstorage; source data marked as migrated"
 
   create:
     exists: "Warp name already exists!"
@@ -74,14 +181,114 @@ manager:
 
   list:
     empty: "No warps available!"
-    title: "===== Warp List ====="
-    item: "&e%warp% &7Owner: %owner% &7Visits: %visits%"
+    title: "===== Warp List (page %page% / %total%) ====="
+    item: "&e%warp%%top% &7Owner: %owner% &7Visits: %visits% &7Heat: %heat% &7Rating: %rating%"
+    topped: " &6[PINNED]"
+    footer: "&7Page &a%page% &7/ &a%total% &8|&7 next page &e/pw list %next%"
 
   teleport:
     notfound: "Warp not found!"
     success: "Teleported to %warp%"
+    cross: "&bConnecting to server &e%server% &band teleporting to &e%warp%&b..."
+    whitelist-free: "&aYou are on the free-teleport whitelist, this teleport is free!"
+    cost: "&7Paid &e%price% &7to teleport to &a%warp% &8(&7owner: %owner%&8)"
+    notenough: "Not enough money! You need %price% to teleport to %warp%."
+    novault: "&cNo economy plugin detected, this teleport is free"
+    income: "&aPlayer &f%player% &ateleported to your warp &e%warp%&a, you earned &6%money%"
 
   price:
     notfound: "Warp not found!"
     notowner: "You are not the owner of this warp!"
     success: "Price updated successfully!"
+
+pay:
+  notenough: "Not enough balance, action cancelled!"
+
+top:
+  disabled: "The pin feature is disabled!"
+  full: "All pin slots are taken!"
+  nowarp: "You do not own any warp yet!"
+  already: "This warp is already pinned!"
+  success: "&aWarp &e%warp% &ahas been pinned to slot &e%position% &afor &e%day% &adays!"
+
+rating:
+  disabled: "The rating feature is disabled!"
+  success: "&aYou rated warp &e%warp% &awith &6%stars% &astar(s)!"
+  reset: "&aRemoved your rating of warp &e%warp%"
+
+heat:
+  disabled: "Upvote/Downvote is disabled or no economy plugin found!"
+  up-success: "&aWarp &e%warp% &agained &6%amount% &aheat! Current heat &e%heat%"
+  down-success: "&cWarp &e%warp% &clost &6%amount% &cheat! Current heat &e%heat%"
+
+admin:
+  noperm: "You do not have permission to use this command!"
+  unknown: "Unknown admin subcommand: %sub%"
+  notfound: "Warp %warp% not found!"
+  help:
+    - "&8===== &ePinWarp Admin Commands &8====="
+    - "&e/pw admin delete <warp> &7- Force delete any player's warp"
+    - "&e/pw admin seticon <warp> <material|hand> &7- Change any warp's icon"
+    - "&e/pw admin setprice <warp> <price> &7- Change any warp's teleport price"
+    - "&e/pw admin offset <warp> <radius> &7- Set a warp's offset radius (random teleport)"
+    - "&e/pw admin info <warp> &7- Show warp details"
+    - "&e/pw admin untop <warp> &7- Remove any warp's pin"
+    - "&e/pw admin backup &7- Back up all data to the backUp folder"
+    - "&e/pw admin reload &7- Reload config and warp data"
+  backup:
+    success: "&aBackup done: &e%file%"
+    failed: "&cBackup failed, check the console log"
+  offset:
+    usage: "Usage: /pw admin offset <warp> <radius>"
+  delete:
+    usage: "Usage: /pw admin delete <warp>"
+    success: "&aForce deleted warp &e%warp% &8(&7owner: %owner%&8)"
+  icon:
+    usage: "Usage: /pw admin seticon <warp> <material|hand>"
+    invalid: "Invalid material: %material%"
+    console: "Console must specify a material name instead of hand"
+    emptyhand: "Please hold an item first"
+    success: "&aWarp &e%warp% &aicon changed to &e%material%"
+  price:
+    usage: "Usage: /pw admin setprice <warp> <price>"
+    negative: "Price cannot be negative!"
+    success: "&aWarp &e%warp% &aprice changed to &e%price%"
+  info:
+    usage: "Usage: /pw admin info <warp>"
+    nottopped: "not pinned"
+    lines:
+      - "&8===== &eWarp Info &8====="
+      - "&8▪ &7Name &f%warp%"
+      - "&8▪ &7Owner &f%owner%"
+      - "&8▪ &7UUID &8%uuid%"
+      - "&8▪ &7Location &f%world% &8(&7%x%, %y%, %z%&8)"
+      - "&8▪ &7Price &f%price%"
+      - "&8▪ &7Icon &f%icon%"
+      - "&8▪ &7Visits &f%visits%"
+      - "&8▪ &7Heat &f%heat%"
+      - "&8▪ &7Up/Down &a%up% &8/ &c%down%"
+      - "&8▪ &7Pinned &f%top%"
+  untop:
+    usage: "Usage: /pw admin untop <warp>"
+    nottopped: "Warp %warp% is not pinned!"
+    success: "&aRemoved pin from warp &e%warp%"
+  reload:
+    success: "&aReloaded config and warps, &e%count% &awarps loaded"
+
+bedrock:
+  main:
+    content: "%count% warps    page %page% / %total%"
+  me:
+    content: "You own %count% warps"
+  tp:
+    title: "Teleport"
+    content: "Warp: %warp%\nOwner: %owner%\nVisits: %visits%\nPrice: %price%"
+    yes: "Teleport"
+    no: "Cancel"
+  create:
+    input: "Enter the warp name"
+  pay:
+    content: "Choose a payment method"
+  top:
+    select:
+      content: "Pick a warp to pin for %day% days (slot %position%)"

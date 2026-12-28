@@ -1,17 +1,54 @@
 name: PinWarp
-version: 1.2.0
+version: 1.4.1
 author: _Menf_
 main: top.pinkoc.pinwarp.PinWarp
 api-version: 1.20
+softdepend: [Vault, PlayerPoints, floodgate, PlaceholderAPI]
 commands:
   pinwarp:
     description: Main command for PinWarp plugin
-    usage: /pinwarp <create|list|tp|setprice|me>
+    usage: /pinwarp <create|list|tp|setprice|me|top|admin>
     aliases: [pw]
 permissions:
   pinwarp.use:
     description: Allows using PinWarp features
     default: true
+  pinwarp.free:
+    description: Teleport to paid warps for free
+    default: false
   pinwarp.admin:
-    description: Allows administrative actions for PinWarp
+    description: Allows administrative actions for PinWarp (/pw admin)
+    default: op
+    children:
+      pinwarp.admin.delete: true
+      pinwarp.admin.seticon: true
+      pinwarp.admin.setprice: true
+      pinwarp.admin.info: true
+      pinwarp.admin.untop: true
+      pinwarp.admin.backup: true
+      pinwarp.admin.offset: true
+      pinwarp.admin.reload: true
+  pinwarp.admin.delete:
+    description: Force delete any player's warp
+    default: op
+  pinwarp.admin.seticon:
+    description: Change any warp's icon
+    default: op
+  pinwarp.admin.setprice:
+    description: Change any warp's teleport price
+    default: op
+  pinwarp.admin.info:
+    description: Show warp details
+    default: op
+  pinwarp.admin.untop:
+    description: Remove any warp's pin
+    default: op
+  pinwarp.admin.backup:
+    description: Back up all PinWarp data to the backUp folder
+    default: op
+  pinwarp.admin.offset:
+    description: Set any warp's offset radius (random teleport)
+    default: op
+  pinwarp.admin.reload:
+    description: Reload config and warps
     default: op

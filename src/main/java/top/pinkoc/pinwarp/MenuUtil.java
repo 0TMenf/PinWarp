@@ -1,5 +1,7 @@
 package top.pinkoc.pinwarp;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.Inventory;
@@ -7,107 +9,154 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public final class MenuUtil {
-
-    // 地标格子（与 PlayerWarp open.yml 一致：每页 10 个）
-    public static final int[] WARP_SLOTS = {20, 21, 22, 23, 24, 29, 30, 31, 32, 33};
-
-    // 边框分割板（黑色玻璃板）
-    public static final int[] PANE_SLOTS = {0, 1, 2, 3, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 46, 52};
+    public static final int[] WARP_SLOTS = new int[]{20, 21, 22, 23, 24, 29, 30, 31, 32, 33};
+    public static final int[] PANE_SLOTS = new int[]{0, 1, 2, 3, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 46, 52};
 
     private MenuUtil() {
     }
 
     public static ItemStack paneItem() {
-        ItemStack item = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
-        ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(" ");
-        item.setItemMeta(meta);
-        return item;
+        ItemStack var0 = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
+        ItemMeta var1 = var0.getItemMeta();
+        var1.setDisplayName(" ");
+        var0.setItemMeta(var1);
+        return var0;
     }
 
-    public static void fillPanes(Inventory inventory) {
-        for (int slot : PANE_SLOTS) {
-            inventory.setItem(slot, paneItem());
+    public static void fillPanes(Inventory var0) {
+        for (int var4 : PANE_SLOTS) {
+            var0.setItem(var4, paneItem());
         }
     }
 
-    public static ItemStack button(Material material, String name) {
-        return button(material, name, null);
+    public static ItemStack button(Material var0, String var1) {
+        return button(var0, var1, null);
     }
 
-    public static ItemStack button(Material material, String name, List<String> lore) {
-        ItemStack item = new ItemStack(material);
-        ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(name);
-        if (lore != null && !lore.isEmpty()) {
-            meta.setLore(lore);
+    public static ItemStack button(Material var0, String var1, List<String> var2) {
+        ItemStack var3 = new ItemStack(var0);
+        ItemMeta var4 = var3.getItemMeta();
+        var4.setDisplayName(var1);
+        if (var2 != null && !var2.isEmpty()) {
+            var4.setLore(var2);
         }
-        item.setItemMeta(meta);
-        return item;
+
+        var3.setItemMeta(var4);
+        return var3;
     }
 
-    // 解析图标材质
-    public static Material iconMaterial(Warp warp) {
-        Material material;
+    public static Material iconMaterial(Warp var0) {
+        Material var1;
         try {
-            material = Material.valueOf(warp.getIcon());
-        } catch (Exception e) {
-            material = Material.ENDER_PEARL;
+            var1 = Material.valueOf(var0.getIcon());
+        } catch (Exception var3) {
+            var1 = Material.ENDER_PEARL;
         }
-        if (material == Material.AIR) {
-            material = Material.ENDER_PEARL;
+
+        if (var1 == Material.AIR) {
+            var1 = Material.ENDER_PEARL;
         }
-        return material;
+
+        return var1;
     }
 
-    // 地标展示物品：写入 PDC 以便点击时精确识别
-    public static ItemStack warpItem(PinWarp plugin, Warp warp) {
-        return warpItem(plugin, warp, plugin.getLang().color("menu.main.hint"));
+    public static ItemStack warpItem(PinWarp var0, Warp var1) {
+        return warpItem(var0, var1, var0.getLang().color("menu.main.hint"));
     }
 
-    // 带自定义提示语的地标展示物品
-    public static ItemStack warpItem(PinWarp plugin, Warp warp, String hint) {
-        ItemStack item = new ItemStack(iconMaterial(warp));
-        ItemMeta meta = item.getItemMeta();
-
-        meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', "&a" + warp.getName()));
-
-        meta.getPersistentDataContainer().set(
-                plugin.warpKey(),
-                PersistentDataType.STRING,
-                warp.getName()
-        );
-
-        List<String> lore = new ArrayList<>();
-        lore.add("");
-        lore.add(plugin.getLang().color("menu.main.visits") + warp.getVisits());
-        lore.add(plugin.getLang().color("menu.main.owner") + plugin.getWarpManager().getOwnerName(warp));
-        lore.add(plugin.getLang().color("menu.main.price") + warp.getPrice());
-        lore.add("");
-        lore.add(hint);
-
-        meta.setLore(lore);
-        item.setItemMeta(meta);
-        return item;
-    }
-
-    // 从物品读取地标名（优先 PDC，回退到展示名）
-    public static String warpNameFromItem(PinWarp plugin, ItemStack item) {
-        if (item == null || !item.hasItemMeta()) {
-            return null;
+    public static ItemStack warpItem(PinWarp var0, Warp var1, String var2) {
+        ItemStack var3 = new ItemStack(iconMaterial(var1));
+        ItemMeta var4 = var3.getItemMeta();
+        var4.setDisplayName(ChatColor.translateAlternateColorCodes('&', "&a" + var1.getName()));
+        var4.getPersistentDataContainer().set(var0.warpKey(), PersistentDataType.STRING, var1.getName());
+        ArrayList<String> var5 = new ArrayList<>();
+        var5.add("");
+        if (var1.isTopped()) {
+            var5.add(var0.getLang().color("menu.main.topped").replace("%day%", formatRemain(var1.topRemainMillis())));
         }
-        String name = item.getItemMeta().getPersistentDataContainer()
-                .get(plugin.warpKey(), PersistentDataType.STRING);
-        if (name == null) {
-            String display = item.getItemMeta().getDisplayName();
-            if (display != null) {
-                name = ChatColor.stripColor(display);
+        if (var0.getSettings().ratingEnabled()) {
+            var5.add(
+                var0.getLang()
+                    .color("menu.main.rating")
+                    .replace("%rating%", String.format("%.1f", var0.getWarpManager().averageRating(var1)))
+                    .replace("%count%", String.valueOf(var0.getWarpManager().ratingCount(var1)))
+                    .replace("%up%", String.valueOf(var1.getUpvotes()))
+                    .replace("%down%", String.valueOf(var1.getDownvotes()))
+            );
+        }
+        if (var0.getSettings().heatEnabled()) {
+            var5.add(var0.getLang().color("menu.main.heat").replace("%heat%", String.valueOf(var1.getHeat())));
+        }
+        var5.add(var0.getLang().color("menu.main.visits") + var1.getVisits());
+        var5.add(var0.getLang().color("menu.main.owner") + var0.getWarpManager().getOwnerName(var1));
+        var5.add(var0.getLang().color("menu.main.price") + var1.getPrice());
+        if (var0.getSettings().crossServerEnabled() && !var1.getServer().isEmpty()) {
+            var5.add(var0.getLang().color("menu.main.server").replace("%server%", var1.getServer()));
+        }
+        var5.add("");
+        var5.add(var2);
+        var4.setLore(var5);
+        var3.setItemMeta(var4);
+        return var3;
+    }
+
+    public static String formatRemain(long var0) {
+        if (var0 <= 0L) {
+            return "0天";
+        } else {
+            long var2 = var0 / 60000L;
+            long var4 = var2 / 1440L;
+            long var6 = var2 / 60L % 24L;
+            if (var4 > 0L) {
+                return var4 + "天" + var6 + "小时";
+            } else {
+                long var8 = var2 % 60L;
+                return var6 > 0L ? var6 + "小时" + var8 + "分" : var8 + "分";
             }
         }
-        return name;
+    }
+
+    public static ItemStack setAction(PinWarp var0, ItemStack var1, String var2) {
+        ItemMeta var3 = var1.getItemMeta();
+        if (var3 == null) {
+            return var1;
+        } else {
+            var3.getPersistentDataContainer().set(var0.actionKey(), PersistentDataType.STRING, var2);
+            var1.setItemMeta(var3);
+            return var1;
+        }
+    }
+
+    public static String getAction(PinWarp var0, ItemStack var1) {
+        return var1 != null && var1.hasItemMeta()
+            ? (String)var1.getItemMeta().getPersistentDataContainer().get(var0.actionKey(), PersistentDataType.STRING)
+            : null;
+    }
+
+    /** 给物品打上地标名标签（用于菜单间识别） */
+    public static ItemStack setWarpKey(PinWarp var0, ItemStack var1, String var2) {
+        ItemMeta var3 = var1.getItemMeta();
+        if (var3 != null) {
+            var3.getPersistentDataContainer().set(var0.warpKey(), PersistentDataType.STRING, var2);
+            var1.setItemMeta(var3);
+        }
+        return var1;
+    }
+
+    public static String warpNameFromItem(PinWarp var0, ItemStack var1) {
+        if (var1 != null && var1.hasItemMeta()) {
+            String var2 = (String)var1.getItemMeta().getPersistentDataContainer().get(var0.warpKey(), PersistentDataType.STRING);
+            if (var2 == null) {
+                String var3 = var1.getItemMeta().getDisplayName();
+                if (var3 != null) {
+                    var2 = ChatColor.stripColor(var3);
+                }
+            }
+
+            return var2;
+        } else {
+            return null;
+        }
     }
 }

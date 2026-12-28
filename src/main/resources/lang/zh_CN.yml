@@ -1,6 +1,6 @@
 pinwarp:
   onlyplayersend: "只有玩家可以使用该命令。"
-  unknown: "未知或错误的命令，请使用 /pw <create|list|tp|setprice|me>"
+  unknown: "未知或错误的命令，请使用 /pw <create|list|tp|setprice|me|top|admin>"
   teleportwarps: "请使用 /pw tp <地标>"
   loadon: "PinWarp 已启动！"
   loadoff: "PinWarp 已关闭！"
@@ -14,13 +14,18 @@ menu:
     info: "&8[&e地标介绍&8]"
     infoLore:
       - "&8▪ &7服务器地标系统"
-      - "&8▪ &7点击地标即可传送"
-      - "&8▪ &7地标按访问量从高到低排序"
+      - "&8▪ &7点击地标打开操作菜单"
+      - "&8▪ &7地标按热力值从高到低排序"
       - "&8▪ &7创建地标可设置收费门票"
+      - "&8▪ &7顶部为置顶位，可付费租用"
     visits: "&8▪ &7地标流量 &f"
     owner: "&8▪ &7创建玩家 &f"
     price: "&8▪ &7传送价格 &f"
-    hint: "   &8▪ &d左键传送   "
+    rating: "&8▪ &e评分 &6%rating% &e★ &8(%count% 人评价 · &a+%up% &8/ &c-%down%&8)"
+    heat: "&8▪ &6热力值 &f"
+    server: "&8▪ &b所在服务器 &f"
+    topped: "&8▪ &6置顶中 &7剩余 &f%day%"
+    hint: "   &8▪ &d左键打开菜单   "
     previous: "&8[&a上一页&8]"
     next: "&8[&a下一页&8]"
     create: "&8[&a创建地标&8]"
@@ -28,6 +33,64 @@ menu:
     icon: "&8[&a更改图标&8]"
     me: "&8[&e我的地标&8]"
     delete: "&8[&c删除地标&8]"
+
+  # 地标操作菜单
+  action:
+    title: "地标操作"
+    hint: "   &8▪ &7在下方选择要进行的操作   "
+    teleport: "&8[&a✔ 传送到此地标&8]"
+    rate: "&8[&e★ 评分&8]"
+    heatup: "&8[&6▲ 顶地标&8]"
+    heatupLore:
+      - "&8▪ &7当前热力值 &f%heat%"
+      - "&8▪ &7好评 &a%up% &8/ &7差评 &c%down%"
+      - "&8▪ &7支付 &6%vault-up% &7金币 或 &d%point-up% &7点券"
+      - "&8▪ &7即可为该地标增加 &a%amount-up% &7热力值"
+      - "&8▪ &7热力值越高，地标排名越靠前"
+    heatdown: "&8[&4▼ 踩地标&8]"
+    heatdownLore:
+      - "&8▪ &7当前热力值 &f%heat%"
+      - "&8▪ &7好评 &a%up% &8/ &7差评 &c%down%"
+      - "&8▪ &7支付 &6%vault-down% &7金币 或 &d%point-down% &7点券"
+      - "&8▪ &7将为该地标减少 &c%amount-down% &7热力值"
+      - "&7觉得这个地标很差？让它掉下去吧"
+    offset: "&8[&b⚙ 偏移设置&8]"
+    offsetLore:
+      - "&8▪ &7当前偏移半径 &f%radius%"
+      - "&8▪ &7设置后玩家传送会落到范围内随机点"
+      - "&8▪ &70 = 精确传送到地标原点"
+      - "&8▪ &7点击后在聊天栏输入新的半径"
+    price: "&8[&6➤ 设置传送价格&8]"
+
+  # 评分菜单
+  rate:
+    title: "地标评分"
+    star-on: "★"
+    star-off: "☆"
+    none: "未评分"
+    stars: "&8[&e%display%&8] ▪ &f给 %stars% 星"
+    lore:
+      - ""
+      - "&8▪ &7该地标平均评分 &6%avg% &e★"
+      - "&8▪ &7已有 &f%count% &7人评价"
+      - "&8▪ &7我的评分 &f%mine%"
+      - ""
+      - "&7点击打出 &e%stars% &7星评价"
+    reset: "&8[&c↺ 撤销我的评分&8]"
+    back: "&8[&a返回&8]"
+
+  # 传送确认菜单
+  confirm:
+    title: "传送确认"
+    confirm: "&8[&a✔ 确认传送&8]"
+    confirmLore:
+      - ""
+      - "&8▪ &7地标 &f%warp%"
+      - "&8▪ &7传送费用 &6%price% &7金币"
+      - "&8▪ &7你的余额 &6%money% &7金币"
+      - ""
+      - "&7点击确认并支付传送费用"
+    cancel: "&8[&c✘ 取消&8]"
 
   me:
     title: "我的地标"
@@ -44,6 +107,38 @@ menu:
   rename:
     title: "选择要改名的地标"
     click: "&e左键点击修改地标名"
+
+  # 支付选择界面
+  pay:
+    create:
+      title: "创建地标"
+    top:
+      title: "置顶支付"
+    heat-up:
+      title: "顶地标 · 支付"
+    heat-down:
+      title: "踩地标 · 支付"
+    vault: "&8[&6ℑ&8] ▪ &8[&e金币支付&8]"
+    point: "&8[&5ℑ&8] ▪ &8[&d点券支付&8]"
+    back: "&8[&a返回&8]"
+    unit:
+      vault: "金币"
+      point: "点券"
+    lore:
+      - ''
+      - '&8▪ &7需支付 &a%price% &7%unit%'
+      - '&8▪ &7你拥有 &a%money% &7%unit%'
+      - ''
+      - '%button%'
+    yes: "&8[&a✔&8] &7点击进行支付"
+    no: "&8[&c✘&8] &7你的余额不足"
+
+  # 置顶
+  top:
+    select:
+      title: "选择要置顶的地标"
+      select: "   &8▪ &d点击置顶该地标   "
+      topped: "   &8▪ &e该地标已置顶   "
 
 listener:
   rename:
@@ -64,10 +159,24 @@ listener:
   create:
     help: "使用 /pinwarp create <名称>"
 
+  offset:
+    input: "请在聊天栏输入新的偏移半径（数字，0 为精确传送，输入 cancel 取消）"
+    cancel: "偏移设置已取消"
+    invalid: "无效的半径数字！"
+    success: "&a地标 &e%warp% &a的偏移半径已设置为 &e%radius%"
+
+  price:
+    input: "请在聊天栏输入新的传送价格（数字，0 为免费，输入 cancel 取消）"
+    cancel: "价格设置已取消"
+    invalid: "无效的价格数字！"
+    success: "&a地标 &e%warp% &a的传送价格已设置为 &e%price%"
+
 manager:
   load: "已加载 %count% 个地标"
   save: "已保存 %count% 个地标"
   save-failed: "保存地标失败：%error%"
+  migrate:
+    done: "&b已从 &e%source% &b自动迁移 &e%count% &b个地标及评分到 &e%type% &b存储，源数据已标记为已迁移"
 
   create:
     exists: "地标名称已存在！"
@@ -75,14 +184,118 @@ manager:
 
   list:
     empty: "没有可用地标！"
-    title: "===== 地标列表 ====="
-    item: "&e%warp% &7创建者：%owner% &7访问量：%visits%"
+    title: "===== 地标列表 （第 %page% / %total% 页） ====="
+    item: "&e%warp%%top% &7创建者：%owner% &7访问量：%visits% &7热力：%heat% &7评分：%rating%"
+    topped: " &6[置顶]"
+    footer: "&7第 &a%page% &7/ &a%total% &7页 &8|&7 查看下一页 &e/pw list %next%"
 
   teleport:
     notfound: "找不到该地标！"
     success: "已传送到 %warp%"
+    cross: "&b正在前往服务器 &e%server% &b传送到地标 &e%warp%&b..."
+    whitelist-free: "&a你是免费白名单成员，本次传送免费！"
+    # 传送收费
+    cost: "&7已支付 &e%price% &7金币传送到 &a%warp% &8(&7拥有者：%owner%&8)"
+    notenough: "你的金币不足，需要 %price% 金币才能传送到 %warp%！"
+    novault: "&c未检测到经济插件，本次传送免费"
+    income: "&a玩家 &f%player% &a传送到你的地标 &e%warp%&a，你获得 &6%money% &a金币"
 
   price:
     notfound: "找不到该地标！"
     notowner: "你不是该地标拥有者！"
     success: "价格修改成功！"
+
+pay:
+  notenough: "你的余额不足，操作已取消！"
+
+top:
+  disabled: "置顶功能未开启！"
+  full: "置顶位已全部租出！"
+  nowarp: "你还没有自己的地标，无法置顶！"
+  already: "该地标已经处于置顶状态！"
+  success: "&a地标 &e%warp% &a已置顶到 &e%position% &a号位，有效期 &e%day% &a天！"
+
+rating:
+  disabled: "评分功能未开启！"
+  success: "&a已给地标 &e%warp% &a打出 &6%stars% &a星评价！"
+  reset: "&a已撤销对地标 &e%warp% &a的评分"
+
+heat:
+  disabled: "顶/踩功能未开启或缺少经济插件！"
+  up-success: "&a已为地标 &e%warp% &a增加 &6%amount% &a热力值，当前热力 &e%heat%"
+  down-success: "&c已让地标 &e%warp% &c减少 &6%amount% &c热力值，当前热力 &e%heat%"
+
+# =========================================================
+# 管理员指令 /pw admin
+# =========================================================
+admin:
+  noperm: "你没有权限使用该命令！"
+  unknown: "未知的管理员子命令：%sub%"
+  notfound: "找不到地标 %warp%！"
+  help:
+    - "&8===== &ePinWarp 管理员指令 &8====="
+    - "&e/pw admin delete <地标> &7- 强制删除任意玩家的地标"
+    - "&e/pw admin seticon <地标> <材质|hand> &7- 修改任意地标的图标"
+    - "&e/pw admin setprice <地标> <价格> &7- 修改任意地标的传送价格"
+    - "&e/pw admin offset <地标> <半径> &7- 设置地标的偏移半径（随机传送）"
+    - "&e/pw admin info <地标> &7- 查看地标详细信息"
+    - "&e/pw admin untop <地标> &7- 取消任意地标的置顶"
+    - "&e/pw admin backup &7- 备份全量数据到 backUp 文件夹"
+    - "&e/pw admin reload &7- 重载配置与地标数据"
+  backup:
+    success: "&a备份完成：&e%file%"
+    failed: "&c备份失败，请查看控制台日志"
+  offset:
+    usage: "用法：/pw admin offset <地标> <半径>"
+  delete:
+    usage: "用法：/pw admin delete <地标>"
+    success: "&a已强制删除地标 &e%warp% &8(&7原主人：%owner%&8)"
+  icon:
+    usage: "用法：/pw admin seticon <地标> <材质名|hand>"
+    invalid: "无效的材质名：%material%"
+    console: "控制台请使用具体的材质名，不能用 hand"
+    emptyhand: "请先手持一个物品"
+    success: "&a已把地标 &e%warp% &a的图标改为 &e%material%"
+  price:
+    usage: "用法：/pw admin setprice <地标> <价格>"
+    negative: "价格不能为负数！"
+    success: "&a已把地标 &e%warp% &a的传送价格改为 &e%price%"
+  info:
+    usage: "用法：/pw admin info <地标>"
+    notopped: "未置顶"
+    lines:
+      - "&8===== &e地标信息 &8====="
+      - "&8▪ &7名称 &f%warp%"
+      - "&8▪ &7拥有者 &f%owner%"
+      - "&8▪ &7UUID &8%uuid%"
+      - "&8▪ &7位置 &f%world% &8(&7%x%, %y%, %z%&8)"
+      - "&8▪ &7传送价格 &f%price%"
+      - "&8▪ &7图标 &f%icon%"
+      - "&8▪ &7访问量 &f%visits%"
+      - "&8▪ &7热力值 &f%heat%"
+      - "&8▪ &7好评/差评 &a%up% &8/ &c%down%"
+      - "&8▪ &7置顶 &f%top%"
+  untop:
+    usage: "用法：/pw admin untop <地标>"
+    nottopped: "地标 %warp% 当前没有置顶！"
+    success: "&a已取消地标 &e%warp% &a的置顶"
+  reload:
+    success: "&a配置与地标已重载，当前共 &e%count% &a个地标"
+
+bedrock:
+  main:
+    content: "共 %count% 个地标   第 %page% / %total% 页"
+  me:
+    content: "你共有 %count% 个地标"
+  tp:
+    title: "传送确认"
+    content: "地标：%warp%\n创建者：%owner%\n流量：%visits%\n传送价格：%price%"
+    yes: "确认传送"
+    no: "取消"
+  create:
+    input: "请输入要创建的地标名称"
+  pay:
+    content: "请选择支付方式"
+  top:
+    select:
+      content: "选择一个地标置顶 %day% 天（%position% 号位）"

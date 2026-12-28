@@ -1,47 +1,148 @@
 pinwarp:
-  setprice: "Bitte verwende /pw setprice <Warp> <Preis>"
   onlyplayersend: "Nur Spieler können diesen Befehl verwenden."
-  unknown: "Unbekannter oder falscher Befehl. Verwende /pw <create|list|tp|setprice>"
+  unknown: "Unbekannter oder falscher Befehl. Verwende /pw <create|list|tp|setprice|me|top|admin>"
   teleportwarps: "Bitte verwende /pw tp <Warp>"
   loadon: "PinWarp wurde aktiviert!"
   loadoff: "PinWarp wurde deaktiviert!"
   inputprice: "Bitte gib einen gültigen Preis ein!"
   createwarps: "Bitte verwende /pw create <Warpname>"
+  setprice: "Bitte verwende /pw setprice <Warp> <Preis>"
+
 menu:
+  main:
+    title: "Warp-Liste"
+    info: "&8[&eWarp-Info&8]"
+    infoLore:
+      - "&8▪ &7Server-Warpsystem"
+      - "&8▪ &7Klicke auf einen Warp, um das Aktionsmenü zu öffnen"
+      - "&8▪ &7Warps werden nach Heat sortiert"
+      - "&8▪ &7Warps können Eintrittspreise haben"
+      - "&8▪ &7Oben sind mietbare Top-Slots"
+    visits: "&8▪ &7Besuche &f"
+    owner: "&8▪ &7Besitzer &f"
+    price: "&8▪ &7Preis &f"
+    rating: "&8▪ &eBewertung &6%rating% &e★ &8(%count% Bewertungen · &a+%up% &8/ &c-%down%&8)"
+    heat: "&8▪ &6Heat &f"
+    server: "&8▪ &bServer &f"
+    topped: "&8▪ &6Gepinnt &7noch &f%day%"
+    hint: "   &8▪ &dLinksklick für Menü   "
+    previous: "&8[&aZurück&8]"
+    next: "&8[&aWeiter&8]"
+    create: "&8[&aWarp erstellen&8]"
+    rename: "&8[&aWarp umbenennen&8]"
+    icon: "&8[&aSymbol ändern&8]"
+    me: "&8[&eMeine Warps&8]"
+    delete: "&8[&cWarp löschen&8]"
+
+  # Aktionsmenü (1.4.0)
+  action:
+    title: "Warp-Aktionen"
+    hint: "   &8▪ &7Wähle unten eine Aktion   "
+    teleport: "&8[&a✔ Teleportieren&8]"
+    rate: "&8[&e★ Bewerten&8]"
+    heatup: "&8[&6▲ Hochwerten&8]"
+    heatupLore:
+      - "&8▪ &7Aktuelle Heat &f%heat%"
+      - "&8▪ &7Hoch &a%up% &8/ &7Runter &c%down%"
+      - "&8▪ &7Zahle &6%vault-up% &7Geld oder &d%point-up% &7Punkte"
+      - "&8▪ &7um &a%amount-up% &7Heat hinzuzufügen"
+      - "&8▪ &7Mehr Heat bedeutet einen höheren Rang"
+    heatdown: "&8[&4▼ Abwerten&8]"
+    heatdownLore:
+      - "&8▪ &7Aktuelle Heat &f%heat%"
+      - "&8▪ &7Hoch &a%up% &8/ &7Runter &c%down%"
+      - "&8▪ &7Zahle &6%vault-down% &7Geld oder &d%point-down% &7Punkte"
+      - "&8▪ &7um &c%amount-down% &7Heat zu entfernen"
+      - "&7Findest den Warp schlecht? Druck ihn runter!"
+    offset: "&8[&b⚙ Versatz&8]"
+    offsetLore:
+      - "&8▪ &7Aktueller Versatzradius &f%radius%"
+      - "&8▪ &7Spieler landen an einer zufälligen Stelle im Radius"
+      - "&8▪ &70 = exakter Teleport zum Ursprung"
+      - "&8▪ &7Klicke und gib den neuen Radius im Chat ein"
+    price: "&8[&6➤ Preis festlegen&8]"
+
+  # Bewertungsmenü (1.4.0)
+  rate:
+    title: "Warp bewerten"
+    star-on: "★"
+    star-off: "☆"
+    none: "nicht bewertet"
+    stars: "&8[&e%display%&8] ▪ &f%stars% Stern(e) vergeben"
+    lore:
+      - ""
+      - "&8▪ &7Durchschnittliche Bewertung &6%avg% &e★"
+      - "&8▪ &7Bereits &f%count% &7Bewertungen"
+      - "&8▪ &7Meine Bewertung &f%mine%"
+      - ""
+      - "&7Klicke für &e%stars% &7Stern(e)"
+    reset: "&8[&c↺ Bewertung entfernen&8]"
+    back: "&8[&aZurück&8]"
+
+  # Teleport-Bestätigung (1.4.0)
+  confirm:
+    title: "Teleport bestätigen"
+    confirm: "&8[&a✔ Bestätigen&8]"
+    confirmLore:
+      - ""
+      - "&8▪ &7Warp &f%warp%"
+      - "&8▪ &7Kosten &6%price%"
+      - "&8▪ &7Dein Guthaben &6%money%"
+      - ""
+      - "&7Klicke zum Bezahlen und Teleportieren"
+    cancel: "&8[&c✘ Abbrechen&8]"
+
+  me:
+    title: "Meine Warps"
+    back: "&8[&aZurück&8]"
+
   delete:
-    title: "Wähle einen Warp zum Löschen"
-    click: "Linksklick zum Löschen"
-    current: "Aktueller Warpname: "
+    title: "Warp zum Löschen wählen"
+    click: "&cLinksklick zum Löschen"
 
   icon:
-    title: "Wähle einen Warp zum Ändern des Symbols -"
-    click: "Linksklick zum Ändern"
-    current: "Aktuelles Symbol: "
+    title: "Warp zum Symbolwechsel wählen"
+    click: "&eLinksklick zum Ändern des Symbols"
 
   rename:
-    title: "Wähle einen Warp zum Umbenennen"
-    click: "Linksklick zum Umbenennen"
-    current: "Aktueller Warpname: "
+    title: "Warp zum Umbenennen wählen"
+    click: "&eLinksklick zum Umbenennen"
 
-  main:
-    title: "Warp-Menü -"
-    info: "PinWarp Warps"
-    teleport: "Klicke den Warp zum Teleportieren"
-    page: "Aktuelle Seite: "
-    owner: "Ersteller: "
-    click: "Klicken zum Teleportieren"
-    previous: "Vorherige Seite"
-    next: "Nächste Seite"
-    create: "Warp erstellen"
-    icon: "Warp-Symbol ändern"
-    rename: "Warp umbenennen"
-    delete: "Warp löschen"
-    close: "Menü schließen"
+  pay:
+    create:
+      title: "Warp erstellen"
+    top:
+      title: "Pin-Zahlung"
+    heat-up:
+      title: "Hochwerten · Zahlung"
+    heat-down:
+      title: "Abwerten · Zahlung"
+    vault: "&8[&6ℑ&8] ▪ &8[&eMit Geld zahlen&8]"
+    point: "&8[&5ℑ&8] ▪ &8[&dMit Punkten zahlen&8]"
+    back: "&8[&aZurück&8]"
+    unit:
+      vault: "Geld"
+      point: "Punkte"
+    lore:
+      - ''
+      - '&8▪ &7Kosten &a%price% &7%unit%'
+      - '&8▪ &7Guthaben &a%money% &7%unit%'
+      - ''
+      - '%button%'
+    yes: "&8[&a✔&8] &7Klicke zum Bezahlen"
+    no: "&8[&c✘&8] &7Nicht genug Guthaben"
+
+  top:
+    select:
+      title: "Warp zum Pinnen wählen"
+      select: "   &8▪ &dKlicke, um diesen Warp zu pinnen   "
+      topped: "   &8▪ &eBereits gepinnt   "
 
 listener:
   rename:
     input: "Gib den neuen Warpnamen ein"
     success: "Umbenennung erfolgreich"
+    exists: "Dieser Warpname existiert bereits!"
 
   delete:
     confirm: "Gib YES ein, um das Löschen zu bestätigen"
@@ -55,10 +156,25 @@ listener:
 
   create:
     help: "Verwende /pinwarp create <Name>"
+
+  offset:
+    input: "Gib den neuen Versatzradius im Chat ein (Zahl, 0 = exakt, oder cancel)"
+    cancel: "Versatz-Einstellung abgebrochen"
+    invalid: "Ungültige Radiuszahl!"
+    success: "&aVersatzradius von Warp &e%warp% &aauf &e%radius% &agesetzt"
+
+  price:
+    input: "Gib den neuen Teleportpreis im Chat ein (Zahl, 0 = gratis, oder cancel)"
+    cancel: "Preis-Einstellung abgebrochen"
+    invalid: "Ungültige Preiszahl!"
+    success: "&aTeleportpreis von Warp &e%warp% &aauf &e%price% &agesetzt"
+
 manager:
   load: "%count% Warps geladen"
   save: "%count% Warps gespeichert"
   save-failed: "Speichern der Warps fehlgeschlagen: %error%"
+  migrate:
+    done: "&bAutomatisch &e%count% &bWarps und Bewertungen von &e%source% &bnach &e%type% &bmigriert; Quelldaten als migriert markiert"
 
   create:
     exists: "Warpname existiert bereits!"
@@ -66,14 +182,114 @@ manager:
 
   list:
     empty: "Keine Warps verfügbar!"
-    title: "===== Warp-Liste ====="
-    item: "&e%warp% &7Ersteller: %owner%"
+    title: "===== Warp-Liste (Seite %page% / %total%) ====="
+    item: "&e%warp%%top% &7Besitzer: %owner% &7Besuche: %visits% &7Heat: %heat% &7Bewertung: %rating%"
+    topped: " &6[GEPINNT]"
+    footer: "&7Seite &a%page% &7/ &a%total% &8|&7 nächste Seite &e/pw list %next%"
 
   teleport:
     notfound: "Warp nicht gefunden!"
     success: "Zu %warp% teleportiert"
+    cross: "&bVerbinde mit Server &e%server% &bund teleportiere zu &e%warp%&b..."
+    whitelist-free: "&aDu bist auf der Gratis-Whitelist, dieser Teleport ist kostenlos!"
+    cost: "&7Bezahlt &e%price% &7für den Teleport zu &a%warp% &8(&7Besitzer: %owner%&8)"
+    notenough: "Nicht genug Geld! Du brauchst %price% zum Teleportieren zu %warp%."
+    novault: "&cKein Wirtschaftsplugin gefunden, dieser Teleport ist kostenlos"
+    income: "&aSpieler &f%player% &ahat sich zu deinem Warp &e%warp% &ateleportiert, du hast &6%money% &aerhalten"
 
   price:
     notfound: "Warp nicht gefunden!"
     notowner: "Du bist nicht der Besitzer dieses Warps!"
     success: "Preis erfolgreich aktualisiert!"
+
+pay:
+  notenough: "Nicht genug Guthaben, Aktion abgebrochen!"
+
+top:
+  disabled: "Die Pin-Funktion ist deaktiviert!"
+  full: "Alle Pin-Slots sind belegt!"
+  nowarp: "Du besitzt noch keinen Warp!"
+  already: "Dieser Warp ist bereits gepinnt!"
+  success: "&aWarp &e%warp% &awurde für &e%day% &aTage auf Slot &e%position% &agepinnt!"
+
+rating:
+  disabled: "Die Bewertungsfunktion ist deaktiviert!"
+  success: "&aDu hast Warp &e%warp% &amit &6%stars% &aStern(en) bewertet!"
+  reset: "&aBewertung von Warp &e%warp% &aentfernt"
+
+heat:
+  disabled: "Hoch-/Abwerten ist deaktiviert oder kein Wirtschaftsplugin gefunden!"
+  up-success: "&aWarp &e%warp% &ahat &6%amount% &aHeat erhalten! Aktuelle Heat &e%heat%"
+  down-success: "&cWarp &e%warp% &chat &6%amount% &cHeat verloren! Aktuelle Heat &e%heat%"
+
+admin:
+  noperm: "Du hast keine Berechtigung für diesen Befehl!"
+  unknown: "Unbekannter Admin-Unterbefehl: %sub%"
+  notfound: "Warp %warp% nicht gefunden!"
+  help:
+    - "&8===== &ePinWarp Admin-Befehle &8====="
+    - "&e/pw admin delete <Warp> &7- Warp eines Spielers löschen"
+    - "&e/pw admin seticon <Warp> <Material|hand> &7- Symbol ändern"
+    - "&e/pw admin setprice <Warp> <Preis> &7- Teleportpreis ändern"
+    - "&e/pw admin offset <Warp> <Radius> &7- Versatzradius setzen (Zufallsteleport)"
+    - "&e/pw admin info <Warp> &7- Details anzeigen"
+    - "&e/pw admin untop <Warp> &7- Pin entfernen"
+    - "&e/pw admin backup &7- Vollbackup in den backUp-Ordner"
+    - "&e/pw admin reload &7- Konfiguration und Daten neu laden"
+  backup:
+    success: "&aBackup fertig: &e%file%"
+    failed: "&cBackup fehlgeschlagen, siehe Konsole"
+  offset:
+    usage: "Verwendung: /pw admin offset <Warp> <Radius>"
+  delete:
+    usage: "Verwendung: /pw admin delete <Warp>"
+    success: "&aWarp &e%warp% &agelöscht &8(&7Besitzer: %owner%&8)"
+  icon:
+    usage: "Verwendung: /pw admin seticon <Warp> <Material|hand>"
+    invalid: "Ungültiges Material: %material%"
+    console: "Die Konsole muss ein Material angeben, nicht hand"
+    emptyhand: "Bitte halte zuerst einen Gegenstand"
+    success: "&aSymbol von Warp &e%warp% &ageändert zu &e%material%"
+  price:
+    usage: "Verwendung: /pw admin setprice <Warp> <Preis>"
+    negative: "Der Preis darf nicht negativ sein!"
+    success: "&aPreis von Warp &e%warp% &ageändert zu &e%price%"
+  info:
+    usage: "Verwendung: /pw admin info <Warp>"
+    nottopped: "nicht gepinnt"
+    lines:
+      - "&8===== &eWarp-Info &8====="
+      - "&8▪ &7Name &f%warp%"
+      - "&8▪ &7Besitzer &f%owner%"
+      - "&8▪ &7UUID &8%uuid%"
+      - "&8▪ &7Position &f%world% &8(&7%x%, %y%, %z%&8)"
+      - "&8▪ &7Preis &f%price%"
+      - "&8▪ &7Symbol &f%icon%"
+      - "&8▪ &7Besuche &f%visits%"
+      - "&8▪ &7Heat &f%heat%"
+      - "&8▪ &7Hoch/Runter &a%up% &8/ &c%down%"
+      - "&8▪ &7Gepinnt &f%top%"
+  untop:
+    usage: "Verwendung: /pw admin untop <Warp>"
+    nottopped: "Warp %warp% ist nicht gepinnt!"
+    success: "&aPin von Warp &e%warp% &aentfernt"
+  reload:
+    success: "&aKonfiguration und Warps neu geladen, &e%count% &aWarps geladen"
+
+bedrock:
+  main:
+    content: "%count% Warps    Seite %page% / %total%"
+  me:
+    content: "Du besitzt %count% Warps"
+  tp:
+    title: "Teleport"
+    content: "Warp: %warp%\nBesitzer: %owner%\nBesuche: %visits%\nPreis: %price%"
+    yes: "Teleportieren"
+    no: "Abbrechen"
+  create:
+    input: "Gib den Warpnamen ein"
+  pay:
+    content: "Zahlungsmethode wählen"
+  top:
+    select:
+      content: "Wähle einen Warp zum Pinnen für %day% Tage (Slot %position%)"
