@@ -43,20 +43,20 @@ public class WarpActionMenu {
                 MenuUtil.button(Material.NETHER_STAR, this.plugin.getLang().color("menu.action.rate")), "action.rate"));
         }
 
-        // 顶 / 踩
+        // 顶 / 踩（注意：不能占用中央 13 号槽位的地标信息物品）
         if (this.plugin.getSettings().heatEnabled()) {
             ArrayList<String> var2 = new ArrayList<>();
             for (String var5 : this.plugin.getLang().getList("menu.action.heatupLore")) {
                 var2.add(this.fill(var5));
             }
-            this.inventory.setItem(13, MenuUtil.setAction(this.plugin,
+            this.inventory.setItem(14, MenuUtil.setAction(this.plugin,
                 MenuUtil.button(Material.SUNFLOWER, this.plugin.getLang().color("menu.action.heatup"), var2), "action.heatup"));
 
             ArrayList<String> var3 = new ArrayList<>();
             for (String var6 : this.plugin.getLang().getList("menu.action.heatdownLore")) {
                 var3.add(this.fill(var6));
             }
-            this.inventory.setItem(14, MenuUtil.setAction(this.plugin,
+            this.inventory.setItem(15, MenuUtil.setAction(this.plugin,
                 MenuUtil.button(Material.REDSTONE, this.plugin.getLang().color("menu.action.heatdown"), var3), "action.heatdown"));
         }
 

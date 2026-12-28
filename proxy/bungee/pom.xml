@@ -7,7 +7,7 @@
     <parent>
         <groupId>top.pinkoc</groupId>
         <artifactId>pinwarp-proxy-parent</artifactId>
-        <version>1.4.1</version>
+        <version>1.4.2</version>
     </parent>
 
     <artifactId>pinwarp-proxy-bungee</artifactId>
@@ -29,7 +29,7 @@
     </dependencies>
 
     <build>
-        <finalName>PinWarp-Proxy-Bungee-1.4.1</finalName>
+        <finalName>PinWarp-Proxy-Bungee-1.4.2</finalName>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>

@@ -21,7 +21,7 @@ import org.slf4j.Logger;
 @Plugin(
     id = "pinwarp-proxy",
     name = "PinWarp-Proxy",
-    version = "1.4.1",
+    version = "1.4.2",
     description = "Proxy-side companion for PinWarp - relays cross-server teleport messages",
     authors = {"_Menf_"}
 )

@@ -14,7 +14,7 @@ menu:
     info: "&8[&eInfos warp&8]"
     infoLore:
       - "&8▪ &7Système de warps du serveur"
-      - "&8▪ &7Cliquez sur un warp pour ouvrir le menu d'actions"
+      - "&8▪ &7Clic gauche : téléportation, clic droit : menu d'actions"
       - "&8▪ &7Warps triés par chaleur"
       - "&8▪ &7Les warps peuvent être payants"
       - "&8▪ &7Emplacements épinglables en haut de la liste"
@@ -25,7 +25,7 @@ menu:
     heat: "&8▪ &6Chaleur &f"
     server: "&8▪ &bServeur &f"
     topped: "&8▪ &6Épinglé &7%day% restant"
-    hint: "   &8▪ &dClic gauche pour ouvrir le menu   "
+    hint: "   &8▪ &aClic gauche : Téléportation &8▪ &dClic droit : Menu   "
     previous: "&8[&aPrécédent&8]"
     next: "&8[&aSuivant&8]"
     create: "&8[&aCréer un warp&8]"

@@ -47,7 +47,7 @@ PinWarp is a modern warp plugin for Bukkit/Spigot servers: players can create th
 ## 🖥️ Player usage (100% GUI)
 
 1. Type `/pw` to open the main menu.
-2. **Click any warp** to open the action menu:
+2. **Left-click a warp to teleport instantly**; **right-click a warp** to open the action menu:
    - ✔ **Teleport** (paid warps show a confirmation with the price and your balance)
    - ⭐ **Rate** (1-5 stars, removable)
    - ▲ **Upvote** / ▼ **Downvote** (paid heat changes)

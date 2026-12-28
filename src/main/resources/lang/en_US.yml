@@ -14,7 +14,7 @@ menu:
     info: "&8[&eWarp Info&8]"
     infoLore:
       - "&8▪ &7Server warp system"
-      - "&8▪ &7Click a warp to open the action menu"
+      - "&8▪ &7Left-click a warp to teleport, right-click for actions"
       - "&8▪ &7Warps are sorted by heat"
       - "&8▪ &7Top slots can be rented"
     visits: "&8▪ &7Visits &f"
@@ -24,7 +24,7 @@ menu:
     heat: "&8▪ &6Heat &f"
     server: "&8▪ &bServer &f"
     topped: "&8▪ &6Pinned &7%day% left"
-    hint: "   &8▪ &dLeft-click to open menu   "
+    hint: "   &8▪ &aLeft-click: Teleport &8▪ &dRight-click: Menu   "
     previous: "&8[&aPrevious&8]"
     next: "&8[&aNext&8]"
     create: "&8[&aCreate Warp&8]"

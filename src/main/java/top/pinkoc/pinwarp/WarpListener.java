@@ -150,10 +150,15 @@ public class WarpListener implements Listener {
                         } else {
                             String var7 = MenuUtil.warpNameFromItem(this.plugin, var3);
                             if (var7 != null) {
-                                // 1.4.0：打开地标操作菜单（传送/评分/顶踩）
                                 Warp var18 = this.plugin.getWarpManager().getWarp(var7);
                                 if (var18 != null) {
-                                    new WarpActionMenu(this.plugin, var2, var18).open(var2);
+                                    // 1.4.2：左键直接传送，右键打开操作菜单
+                                    if (var1.getClick().isRightClick()) {
+                                        new WarpActionMenu(this.plugin, var2, var18).open(var2);
+                                    } else {
+                                        this.plugin.getWarpManager().teleportToWarp(var2, var18.getName());
+                                        var2.closeInventory();
+                                    }
                                 }
                             }
                         }
